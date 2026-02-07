@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftMove Packers & Movers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary-color: #212121;
+            --accent-color: #ffc107;
+            --accent-hover: #e0a800;
+            --text-color: #333333;
+            --light-text: #666666;
+            --white: #ffffff;
+            --bg-light: #f9f9f9;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--light-text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        @media(min-width: 768px) {
+            .btn { width: auto; }
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .hero {
+            position: relative;
+            height: auto;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 70px;
+            padding: 40px 20px;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .video-bg-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .video-bg-container video {
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-text {
+            text-align: center;
+            color: var(--white);
+            margin-bottom: 30px;
+        }
+
+        .hero-text h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        
+        @media(min-width: 768px) {
+            .hero-text h1 { font-size: 3rem; margin-bottom: 15px; }
+        }
+
+        .hero-text p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        @media(min-width: 768px) {
+            .hero-text p { font-size: 1.2rem; }
+        }
+
+        .booking-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        @media(min-width: 600px) {
+            .booking-form {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+
+        .form-group input, .form-group select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        @media(min-width: 768px) {
+            .form-group input, .form-group select { font-size: 1rem; padding: 14px; }
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.2);
+        }
+
+        .shift-type-container {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 5px;
+        }
+        
+        @media(max-width: 480px) {
+            .shift-type-container { grid-template-columns: 1fr; }
+        }
+
+        .type-radio {
+            display: none;
+        }
+
+        .type-label {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 12px 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .type-radio:checked + .type-label {
+            border-color: var(--accent-color);
+            background-color: rgba(255, 193, 7, 0.1);
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .location-wrapper {
+            position: relative;
+        }
+
+        .swap-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #eee;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 5;
+            border: none;
+            color: #555;
+            transition: var(--transition);
+        }
+
+        @media(min-width: 600px) {
+            .swap-icon { right: -20px; width: 40px; height: 40px; }
+        }
+        
+        .swap-icon:hover {
+            background: #ddd;
+            transform: translateY(-50%) rotate(180deg);
+        }
+        
+        @media(max-width: 600px) {
+            .swap-icon {
+                top: 57%; 
+                right: 10px;
+                z-index: 10;
+            }
+            .swap-icon:hover { transform: translateY(-57%) rotate(180deg); }
+        }
+
+        .submit-btn {
+            grid-column: 1 / -1;
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-size: 1rem;
+            padding: 14px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+        
+        @media(min-width: 768px) {
+            .submit-btn { font-size: 1.1rem; padding: 16px; }
+        }
+
+        .submit-btn:hover {
+            background-color: #000;
+        }
+
+        /* --- Modal CSS --- */
+        .policy-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 3000;
+            display: none; /* Hidden by default */
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--white);
+            width: 100%;
+            max-width: 600px;
+            max-height: 80vh;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            animation: popIn 0.3s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #888;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover {
+            color: red;
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            color: var(--text-color);
+        }
+
+        .modal-body h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            margin-top: 15px;
+        }
+
+        .modal-body ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .modal-body li {
+            margin-bottom: 8px;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+        
+        .whatsapp-pulse {
+            animation: pulse-animation 2s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% { box-shadow: 0 0 0 0px rgba(37, 211, 102, 0.7); }
+            100% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+        }
+
+        #about { padding: 60px 0; background-color: var(--white); }
+        @media(min-width: 768px) { #about { padding: 80px 0; } }
+
+        .about-content { display: flex; flex-direction: column; gap: 40px; }
+        @media(min-width: 768px) { .about-content { flex-direction: row; align-items: center; gap: 50px; } }
+
+        .about-img { flex: 1; }
+        .about-img img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
+        
+        .about-text h3 { color: var(--accent-hover); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; font-size: 1rem; }
+        .features-list { list-style: none; margin-top: 20px; }
+        .features-list li { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .features-list span { color: green; font-weight: bold; }
+
+        #testimonials { padding: 60px 0; background-color: var(--bg-light); }
+        @media(min-width: 768px) { #testimonials { padding: 80px 0; } }
+        
+        .testimonial-grid { display: grid; grid-template-columns: 1fr; gap: 30px; }
+        @media(min-width: 768px) { .testimonial-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); } }
+
+        .testimonial-card { background: var(--white); padding: 25px; border-radius: var(--radius); box-shadow: 0 4px 10px rgba(0,0,0,0.05); position: relative; }
+        .user-info { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .user-avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+        .stars { color: var(--accent-color); margin-bottom: 10px; }
+
+        #contact { padding: 60px 0; background-color: var(--primary-color); color: var(--white); }
+        @media(min-width: 768px) { #contact { padding: 80px 0; } }
+
+        .contact-container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
+        .contact-info { flex: 1; min-width: 280px; }
+        .contact-info h2 { font-size: 2rem; margin-bottom: 20px; color: var(--accent-color); }
+        .contact-item { margin-bottom: 20px; display: flex; align-items: flex-start; gap: 15px; }
+        .contact-icon { font-size:1.5rem; color: var(--accent-color); }
+        
+        .contact-map { flex: 1; min-width: 280px; height: 250px; background: #444; border-radius: var(--radius); overflow: hidden; position: relative; }
+        .map-placeholder { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+
+        footer { background-color: #111; color: #999; padding: 30px 0 20px; text-align: center; font-size: 0.9rem; }
+        .footer-logo { font-size: 1.2rem; color: var(--white); font-weight: bold; margin-bottom: 15px; display: inline-block; }
+        .footer-links { margin-bottom: 15px; }
+        .footer-links a { color: #999; margin: 0 10px; text-decoration: none; font-size: 0.8rem; cursor: pointer; } /* Added cursor pointer */
+        .footer-links a:hover { color: var(--accent-color); }
+        .copyright { border-top: 1px solid #333; padding-top: 15px; margin-top: 15px; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-color)">
+                        <path d="M10 17h4V5H10z"></path>
+                        <path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5"></path>
+                        <path d="M14 17h1"></path>
+                        <path d="M2 17h2v-6a2 2 0 0 1 2-2h3v8"></path>
+                        <path d="M8 17v1a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-1"></path>
+                        <circle cx="7" cy="17" r="2"></circle>
+                        <circle cx="17" cy="17" r="2"></circle>
+                    </svg>
+                    Swift<span>Move</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#hero">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#testimonials">Testimonials</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MODALS (Popups) -->
+    
+    <!-- Terms and Conditions Modal -->
+    <div id="termsModal" class="policy-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Terms & Conditions</h3>
+                <button class="close-btn" onclick="closeModal('termsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4>1. Booking & Confirmation</h4>
+                <p>Bookings are confirmed only upon verification via Phone or WhatsApp. A minimum of 24 hours notice is required for all scheduled moves.</p>
+
+                <h4>2. Pricing & Payment</h4>
+                <p>Final prices may vary from the estimated quote if the volume of goods exceeds the estimated cubic feet. Payment must be made before the goods are unloaded at the destination.</p>
+
+                <h4>3. Customer Responsibilities</h4>
+                <ul>
+                    <li>Customer must ensure that the vehicle has access to the pickup/drop point.</li>
+                    <li>Customers are requested to remove personal valuables and jewelry themselves before packing.</li>
+                    <li>We are not responsible for damages to items packed by the customer (self-packing).</li>
+                </ul>
+
+                <h4>4. Liability</h4>
+                <p>SwiftMove Packers & Movers is not liable for delays caused by traffic, weather conditions, or police restrictions. We strive to deliver on time but cannot guarantee exact arrival times.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Refund Policy Modal -->
+    <div id="refundModal" class="policy-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Refund Policy</h3>
+                <button class="close-btn" onclick="closeModal('refundModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4>1. Cancellation Policy</h4>
+                <p>We understand that plans change. You may cancel your booking under the following terms:</p>
+                <ul>
+                    <li><strong>48 Hours Before Move:</strong> Full Refund of the advance payment.</li>
+                    <li><strong>24 - 48 Hours Before Move:</strong> 50% Refund of the advance payment.</li>
+                    <li><strong>Less than 24 Hours Before Move:</strong> No Refund. However, advance payment can be adjusted for a rescheduled date within 7 days.</li>
+                </ul>
+
+                <h4>2. Damage Claims</h4>
+                <p>In the rare event of damage during transit, the customer must report the issue within 24 hours of delivery. Any claims reported after 24 hours will not be entertained.</p>
+
+                <h4>3. Refund Processing</h4>
+                <p>Approved refunds will be processed via the original payment method within 7-10 business days.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919095869474?text=Hi,%20I%20want%20to%20enquire%20about%20packers%20and%20movers." class="whatsapp-float whatsapp-pulse" target="_blank" aria-label="Chat on WhatsApp">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+    </a>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="video-bg-container">
+                <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070">
+                    <source src="https://videos.pexels.com/video-files/3129671/3129671-hd_1920_1080_30fps.mp4" type="video/mp4">
+                    Your browser does not support HTML5 video.
+                </video>
+            </div>
+            
+            <div class="hero-overlay"></div>
+            
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Simplest Way to Move Your Home & Office</h1>
+                    <p>Professional packing, safe transportation, and timely delivery. Get started with a free quote today.</p>
+                </div>
+
+                <!-- Booking Card -->
+                <div class="booking-card">
+                    <form class="booking-form" id="bookingForm" onsubmit="handleBooking(event)">
+                        
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="custName" name="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Mobile Number</label>
+                            <input type="tel" id="custMobile" name="mobile" placeholder="+91 98765 43210" pattern="[0-9]{10}" required>
+                        </div>
+
+                        <div class="form-group location-wrapper">
+                            <label>Moving From</label>
+                            <input type="text" id="fromInput" name="from_location" placeholder="Enter Pickup Location" required>
+                        </div>
+                        <button type="button" class="swap-icon" onclick="swapLocations()" title="Swap Locations">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4M7 4L3 8M7 4L11 8M17 8v12M17 20l4-4M17 20l-4-4"/></svg>
+                        </button>
+                        <div class="form-group location-wrapper">
+                            <label>Moving To</label>
+                            <input type="text" id="toInput" name="to_location" placeholder="Enter Drop Location" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Move Date</label>
+                            <input type="date" id="moveDate" name="move_date" required>
+                        </div>
+
+                        <!-- RESTORED: Labours Required Field -->
+                        <div class="form-group full-width">
+                            <label>Labors Required <span style="font-weight:400; font-size:0.8rem; color:#888;">(Optional)</span></label>
+                            <input type="number" id="labours" name="labours" placeholder="e.g. 2" min="0">
+                        </div>
+
+                        <div class="full-width">
+                            <label>Shipment Type</label>
+                            <div class="shift-type-container">
+                                <input type="radio" name="shift_type" id="small" value="Small House" class="type-radio" checked>
+                                <label for="small" class="type-label">
+                                    <div style="font-size:24px;">📦</div>
+                                    <div style="font-weight:600;">Small House</div>
+                                    <div style="font-size:0.75rem; color:#666;">1 RK / Studio</div>
+                                </label>
+
+                                <input type="radio" name="shift_type" id="medium" value="Medium House" class="type-radio">
+                                <label for="medium" class="type-label">
+                                    <div style="font-size:24px;">🚛</div>
+                                    <div style="font-weight:600;">Medium</div>
+                                    <div style="font-size:0.75rem; color:#666;">1-2 BHK</div>
+                                </label>
+
+                                <input type="radio" name="shift_type" id="high" value="High / Office" class="type-radio">
+                                <label for="high" class="type-label">
+                                    <div style="font-size:24px;">🏢</div>
+                                    <div style="font-weight:600;">High</div>
+                                    <div style="font-size:0.75rem; color:#666;">3+ BHK / Office</div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn submit-btn">Charge & Book</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2>About Us</h2>
+                    <p>We are most trusted packers and movers in city, providing hassle-free relocation services.</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-img">
+                        <img src="https://picsum.photos/seed/packing/600/400" alt="Workers packing furniture">
+                    </div>
+                    <div class="about-text">
+                        <h3>Who We Are</h3>
+                        <p>At SwiftMove, we understand that moving isn't just about transporting goods—it's about moving memories. Our dedicated team of professionals ensures that every item, from your fragile crockery to heavy furniture, is packed with utmost care and delivered on time.</p>
+                        <br>
+                        <ul class="features-list">
+                            <li><span>✓</span> Verified and trained professionals</li>
+                            <li><span>✓</span> High-quality packing materials</li>
+                            <li><span>✓</span> Real-time tracking of vehicles</li>
+                            <li><span>✓</span> Door-to-door service</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Customer Testimonials</h2>
+                    <p>See what our happy customers have to say about their moving experience with us.</p>
+                </div>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <div class="user-info">
+                            <img src="https://picsum.photos/seed/user1/100/100" alt="User" class="user-avatar">
+                            <div>
+                                <h4>Rahul Sharma</h4>
+                                <div class="stars">★★★★★</div>
+                            </div>
+                        </div>
+                        <p>"Absolutely seamless experience! The team arrived on time, packed everything perfectly, and there was no damage at all. Highly recommended for local shifting."</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="user-info">
+                            <img src="https://picsum.photos/seed/user2/100/100" alt="User" class="user-avatar">
+                            <div>
+                                <h4>Priya Patel</h4>
+                                <div class="stars">★★★★★</div>
+                            </div>
+                        </div>
+                        <p>"I was worried about moving my piano, but SwiftMove handled it like pros. The pricing was also very transparent compared to others."</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="user-info">
+                            <img src="https://picsum.photos/seed/user3/100/100" alt="User" class="user-avatar">
+                            <div>
+                                <h4>Amit Verma</h4>
+                                <div class="stars">★★★★☆</div>
+                            </div>
+                        </div>
+                        <p>"Good service overall. The delivery was delayed by a couple of hours due to traffic, but support team kept me updated constantly."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h2>Contact Us</h2>
+                        <p style="margin-bottom: 30px; opacity: 0.8;">Ready to move? Get in touch with us today for a free quote or any queries.</p>
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div>
+                                <h5>Phone</h5>
+                                <p>+91 90958 69474</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <div>
+                                <h5>Email</h5>
+                                <p>v.veeravijayakumar@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <h5>Office</h5>
+                                <p>123 Logistics Park, Main Road, City Center, Chennai - 600001</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-map">
+                        <img src="https://picsum.photos/seed/map/600/400" alt="Map Location" class="map-placeholder">
+                        <div style="position: absolute; bottom: 20px; left: 20px; background: white; padding: 10px 15px; border-radius: 4px; color: black; font-weight: bold;">
+                            View on Google Maps
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Swift<span>Move</span></div>
+            <!-- Updated Links with onclick to open Modals -->
+            <div class="footer-links">
+                <a onclick="openModal('termsModal')">Terms of Service</a>
+                <a onclick="openModal('termsModal')">Terms & Conditions</a>
+                <a onclick="openModal('refundModal')">Refund Policy</a>
+            </div>
+            <p>&copy; 2023 SwiftMove Packers & Movers. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // --- Modal Logic ---
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Close modal when clicking outside content
+        window.onclick = function(event) {
+            if (event.target.classList.contains('policy-modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // --- Date Logic ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.getElementById('moveDate');
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('min', today);
+        });
+
+        // --- Swap Locations Logic ---
+        function swapLocations() {
+            const fromInput = document.getElementById('fromInput');
+            const toInput = document.getElementById('toInput');
+            const temp = fromInput.value;
+            fromInput.value = toInput.value;
+            toInput.value = temp;
+        }
+
+        // --- Main Booking Handler ---
+        function handleBooking(event) {
+            event.preventDefault();
+
+            const btn = document.querySelector('.submit-btn');
+            const originalText = btn.innerText;
+            btn.innerText = "Opening WhatsApp...";
+            btn.style.opacity = "0.7";
+            btn.disabled = true;
+
+            // 1. Gather Form Data
+            const name = document.getElementById('custName').value;
+            const mobile = document.getElementById('custMobile').value;
+            const from = document.getElementById('fromInput').value;
+            const to = document.getElementById('toInput').value;
+            const date = document.getElementById('moveDate').value;
+            const type = document.querySelector('input[name="shift_type"]:checked').value;
+            const labours = document.getElementById('labours').value || "Not specified"; // Capture labour field
+            
+            // 2. Send Email (Background)
+            const ownerEmail = "v.veeravijayakumar@gmail.com"; 
+            const formEndpoint = "https://formsubmit.co/" + ownerEmail;
+            const formData = new FormData(event.target);
+            formData.append("_subject", "New Booking Request from " + name);
+            formData.append("_captcha", "false");
+
+            fetch(formEndpoint, {
+                method: "POST",
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            }).catch(e => console.log("Email error (ignored for demo):", e));
+
+            // 3. Open WhatsApp to OWNER (Booking Details)
+            // Note: The Customer MUST hit SEND in window that opens
+            const ownerNumber = "919095869474"; 
+            const ownerMessage = `New Booking Request:%0A%0A*Name:* ${name}%0A*Mobile:* ${mobile}%0A*From:* ${from}%0A*To:* ${to}%0A*Date:* ${date}%0A*Type:* ${type}%0A*Labours:* ${labours}`;
+            const ownerUrl = `https://wa.me/${ownerNumber}?text=${ownerMessage}`;
+            
+            window.open(ownerUrl, '_blank');
+
+            // 4. Update UI after actions
+            setTimeout(() => {
+                btn.innerText = "Thanks for booking and we will reach out to you soon";
+                btn.style.backgroundColor = "#28a745";
+                btn.style.color = "white";
+                btn.style.opacity = "1";
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
